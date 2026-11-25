@@ -3,19 +3,19 @@ id: W-0053
 title: "CI rot: works Selbsttest, Schritt Selbsttest mit Browser, Selbsttest"
 type: bug
 priority: P4
-status: backlog
+status: erledigt
 effort:
 risk:
 created: 2026-11-24
 updated: 2026-11-25
 due:
-completed:
+completed: 2026-11-25
 milestone:
 branch: fix/w-0053-ci-rot-works-selbsttest
 tags: []
 blocked_by: []
 blocks: []
-related: [W-0062]
+related: [W-0062, W-0060]
 source: ci-watch
 incomplete: false
 ---
@@ -36,7 +36,8 @@ Die Fehlerstelle steht unter Logs, soweit GitHub sie herausgibt (ohne GITHUB_TOK
 
 ## Reproduktion
 <!-- Nummerierte Schritte, die den Fehler zuverlässig auslösen. Häufigkeit angeben (immer, manchmal, einmalig). -->
-1. 
+1. Browser-Job: ein Test liest config.json, während das Board sie schreibt (writeJson nicht in einem Zug), „Unexpected end of JSON input“.
+2. macOS-Job: nach board --stop bleibt eine server.json, deren PID schon einem anderen Prozess gehört; der nächste Start meldet den alten Port („Belegter letzter Port nicht ausgewichen“). Beides selten, nur in der CI.
 
 ## Erwartetes Verhalten
 
@@ -54,14 +55,15 @@ Selbsttest: Board merkt sich seinen Port: Neustart ohne --port, belegter Port we
 
 ## Ursache
 <!-- Nach der Analyse ausfüllen: Root Cause, nicht nur das Symptom. -->
+Zwei Ursachen, beide inzwischen nachgewiesen: Der Browser-Job scheiterte an der halb geschriebenen Datei aus writeJson (W-0060). Der macOS-Job an einer veralteten server.json mit neu vergebener PID: Die in diesem Bug eingebaute Diagnose zeigte beim Ausliefern von W-0059 genau dieses Bild (Blocker hielt 48259, der neue Server lief richtig auf 48260, das CLI meldete 48259 aus der alten Datei), behoben mit W-0062.
 
 ## Lösung
 <!-- Was wurde geändert und warum genau so? -->
+Kein eigener Fix in diesem Bug: W-0060 (writeJson schreibt über eine Zwischendatei) und W-0062 (liveServer prüft über /tabs, ob hinter server.json wirklich ein works-Board steckt; waitForServer zählt nur den gestarteten Prozess). Hier dazu die Diagnose im Port-Schritt (Blocker, server.json, Ende von server.log), die bleibt. Seit W-0062 vier CI-Läufe in Folge grün (156dfc7, df433a3, 64c5833, e701d6f).
 
 ## Akzeptanzkriterien
-- [ ] Der Fehler lässt sich mit den Reproduktionsschritten nicht mehr auslösen
-- [ ] Regressionstest deckt den Fall ab oder der Verzicht ist begründet
-- [ ] 
+- [x] Der Fehler lässt sich mit den Reproduktionsschritten nicht mehr auslösen
+- [x] Regressionstest deckt den Fall ab oder der Verzicht ist begründet
 
 ## Betroffene Dateien
 
@@ -71,9 +73,7 @@ Selbsttest: Board merkt sich seinen Port: Neustart ohne --port, belegter Port we
 ## Offene Fragen
 
 ## Übergabe
-Stand: 2026-11-25 19:04
-
-Diagnose im Selbsttest (Schritt „Board merkt sich seinen Port“) eingebaut und lokal nach main gemergt, geht mit dem nächsten ship hoch. Browser-Teil des ursprünglichen Fehlers war die halbe Datei aus writeJson (W-0060, behoben). Offen: einmaliger macOS-Fehler; tritt er wieder auf, die Meldung mit Blocker, server.json und server.log auswerten.
+Abgeschlossen am 2026-11-25. Keine offene Übergabe.
 
 ## Verlauf
 - 2026-11-24: Aufgabe angelegt
@@ -85,3 +85,9 @@ Diagnose im Selbsttest (Schritt „Board merkt sich seinen Port“) eingebaut un
 - 2026-11-25: Status: in-arbeit → backlog (Grund: Diagnose eingebaut, wartet auf erneutes Auftreten)
 - 2026-11-25: Übergabe aktualisiert
 - 2026-11-25: Beziehung: W-0062 related
+- 2026-11-25: Beziehung: related W-0060
+- 2026-11-25: Akzeptanzkriterien: "Der Fehler lässt sich mit den Reproduktionsschritten nicht mehr auslösen" abgehakt
+- 2026-11-25: Akzeptanzkriterien: "Regressionstest deckt den Fall ab oder der Verzicht ist begründet" abgehakt
+- 2026-11-25: Abgeschlossen: Ursachen über W-0060 und W-0062 behoben; Diagnose bleibt im Test. Seit W-0062 vier grüne CI-Läufe.
+- 2026-11-25: Übergabe aktualisiert
+- 2026-11-25: Abgeschlossen (Status: backlog → erledigt), DoD bestätigt

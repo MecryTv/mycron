@@ -15,7 +15,7 @@ branch: fix/w-0060-ci-rot-works-selbsttest
 tags: []
 blocked_by: []
 blocks: []
-related: []
+related: [W-0053]
 source: ci-watch
 incomplete: false
 ---
@@ -81,3 +81,4 @@ Abgeschlossen am 2026-11-25. Keine offene Übergabe.
 - 2026-11-25: Akzeptanzkriterien: "Regressionstest deckt den Fall ab oder der Verzicht ist begründet" abgehakt
 - 2026-11-25: Übergabe aktualisiert
 - 2026-11-25: Abgeschlossen (Status: in-arbeit → erledigt), DoD bestätigt
+- 2026-11-25: Beziehung: W-0053 related
