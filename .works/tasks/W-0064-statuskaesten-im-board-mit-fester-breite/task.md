@@ -3,13 +3,13 @@ id: W-0064
 title: Statuskästen im Board mit fester Breite
 type: feature
 priority: P3
-status: review
+status: erledigt
 effort: S
 risk:
 created: 2026-12-01
 updated: 2026-12-01
 due:
-completed:
+completed: 2026-12-01
 milestone:
 branch: feature/w-0064-statuskaesten-im-board-mit
 tags: [ui]
@@ -74,9 +74,7 @@ Art: nachher · Hinzugefügt: 2026-12-01
 <!-- Fragen an den Nutzer, die Claude nicht selbst klären kann. Format: - [ ] Frage -->
 
 ## Übergabe
-Stand: 2026-12-01 22:01
-
-Kästen gleich breit (board.css, board.js), Selbsttest 59 von 59, Bilder angehängt. Nichts committet, noch kein Branch. Offen: Abnahme durch den Nutzer, DoD (code-audit, responsive-website-check), works ship. Im Arbeitsbaum liegt außerdem eine fremde, nicht committete Änderung an ci-watch (ci-status.mjs, test.mjs), die nicht zu W-0064 gehört.
+Abgeschlossen am 2026-12-01. Keine offene Übergabe.
 
 ## Verlauf
 - 2026-12-01: Aufgabe angelegt
@@ -90,3 +88,4 @@ Kästen gleich breit (board.css, board.js), Selbsttest 59 von 59, Bilder angehä
 - 2026-12-01: Übergabe aktualisiert
 - 2026-12-01: decisions.md angelegt
 - 2026-12-01: code-audit: keine Funde. Responsive-Check bei 375, 768, 1440 px hell und dunkel per Playwright (Ausweichmethode, Responsive Viewer lädt file:// nicht): keine Fehler
+- 2026-12-01: Abgeschlossen (Status: review → erledigt), DoD bestätigt

@@ -1,12 +1,12 @@
 # Works
 
-> Automatisch erzeugt am 2026-11-25 21:47 durch `works index`. Nicht von Hand bearbeiten. Inhalte gehören in die task.md der jeweiligen Aufgabe.
+> Automatisch erzeugt am 2026-12-01 22:03 durch `works index`. Nicht von Hand bearbeiten. Inhalte gehören in die task.md der jeweiligen Aufgabe.
 
 ## Überblick
 
 | Backlog | Geplant | In Arbeit | Review | Blockiert | Überfällig | Erledigt | Verworfen |
 |---|---|---|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 0 | 0 | 63 | 0 |
+| 0 | 0 | 0 | 0 | 0 | 0 | 64 | 0 |
 
 Offen nach Priorität: P1 Kritisch: 0 · P2 Hoch: 0 · P3 Mittel: 0 · P4 Niedrig: 0
 
@@ -26,6 +26,7 @@ _Keine Einträge._
 
 | ID | Titel | Typ | Prio | Erledigt am |
 |---|---|---|---|---|
+| [W-0064](tasks/W-0064-statuskaesten-im-board-mit-fester-breite/task.md) | Statuskästen im Board mit fester Breite | Feature | P3 Mittel | 2026-12-01 |
 | [W-0050](tasks/W-0050-discord-nachrichten-nach-10-s-loeschen/task.md) | Discord: Nachrichten nach 10 s löschen, Verlauf im Dashboard | Feature | P2 Hoch | 2026-11-25 |
 | [W-0052](tasks/W-0052-works-checks-record-ohne-namen-traegt/task.md) | works checks record ohne Namen trägt Prüfung undefined ein | Bug | P4 Niedrig | 2026-11-25 |
 | [W-0053](tasks/W-0053-ci-rot-works-selbsttest-schritt/task.md) | CI rot: works Selbsttest, Schritt Selbsttest mit Browser, Selbsttest | Bug | P4 Niedrig | 2026-11-25 |
@@ -35,7 +36,6 @@ _Keine Einträge._
 | [W-0057](tasks/W-0057-offenes-board-wechselt-immer-sofort-zum/task.md) | Offenes Board wechselt immer sofort zum Hub, wenn ein weiteres startet | Feature | P2 Hoch | 2026-11-25 |
 | [W-0058](tasks/W-0058-ci-rot-works-selbsttest-schritt/task.md) | CI rot: works Selbsttest, Schritt Selbsttest | Bug | P2 Hoch | 2026-11-25 |
 | [W-0059](tasks/W-0059-live-hintergrundbefehle-und-ihr-ende-im/task.md) | Live: Hintergrundbefehle und ihr Ende im Board anzeigen | Feature | P2 Hoch | 2026-11-25 |
-| [W-0060](tasks/W-0060-ci-rot-works-selbsttest-schritt/task.md) | CI rot: works Selbsttest, Schritt Selbsttest mit Browser | Bug | P2 Hoch | 2026-11-25 |
 
 ## Ideen
 
