@@ -315,7 +315,7 @@
     const cols = state.closed ? COLS : COLS.filter((c) => c !== 'verworfen');
     $('#flow').innerHTML = cols.map((c) => {
       const n = visible.filter((t) => t.status === c).length;
-      return '<button class="seg' + (n ? '' : ' zero') + '" role="listitem" data-col="' + c + '" style="--c:' + statusVar(c) + ';--w:' + Math.max(n, 0.0001) + '" title="' + esc(L(c)) + ': ' + n + '"><span class="n">' + n + '</span><span class="l">' + esc(L(c)) + '</span></button>';
+      return '<button class="seg' + (n ? '' : ' zero') + '" role="listitem" data-col="' + c + '" style="--c:' + statusVar(c) + '" title="' + esc(L(c)) + ': ' + n + '"><span class="n">' + n + '</span><span class="l">' + esc(L(c)) + '</span></button>';
     }).join('');
     $$('#flow .seg').forEach((b) => b.onclick = () => {
       const col = $('.col[data-col="' + b.dataset.col + '"]');
